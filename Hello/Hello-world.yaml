@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: hello-world
-          image: hashicorp/http-echo:latest
+          image: repo/app:1.0.0
           args:
             - '-text=Hello, World!'
             - '-listen=:5000'
@@ -34,6 +34,8 @@ spec:
             capabilities:
               drop:
                 - ALL
+            seccompProfile:
+              type: RuntimeDefault
           livenessProbe:
             tcpSocket:
               port: 5000
@@ -58,6 +60,8 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+      securityContext:
+        runAsNonRoot: true
   replicas: 2
 ---
 apiVersion: v1
@@ -78,3 +82,5 @@ spec:
     - port: 80
       targetPort: 5000
   type: ClusterIP
+  securityContext:
+    runAsNonRoot: true
