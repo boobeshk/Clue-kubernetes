@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: hello-world
-          image: hashicorp/http-echo
+          image: repo/app:1.0.0
           args:
             - '-text=Hello, World!'
             - '-listen=:5000'
@@ -60,7 +60,14 @@ spec:
             runAsUser: 1000
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           imagePullPolicy: Always
+      securityContext:
+        runAsNonRoot: true
 ---
 apiVersion: v1
 kind: Service
@@ -86,3 +93,5 @@ spec:
       port: 5000
       targetPort: 5000
   type: NodePort
+  securityContext:
+    runAsNonRoot: true
